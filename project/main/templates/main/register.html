@@ -1,0 +1,100 @@
+{% extends "main/base.html" %}
+{% block title %}Register — Backtrack{% endblock %}
+
+{% block content %}
+<div class="register-page d-flex justify-content-center align-items-center min-vh-100">
+  <div class="col-md-5 col-lg-4">
+    <div class="card shadow-lg p-4 p-md-5 rounded-4 border-0 register-card">
+      <h3 class="text-center mb-4 fw-bold register-title">Create Your Account</h3>
+      
+      <!-- Form -->
+      <form method="post" class="register-form">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            {{ field.label_tag }}
+            {% if field.field.required %}<span class="text-danger">*</span>{% endif %}
+            {{ field }}
+            {% if field.errors %}
+              <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary w-100 btn-register mt-2">Register</button>
+      </form>
+
+      <!-- Login link -->
+      <p class="text-center mt-3 mb-0 text-muted">
+        Already have an account? 
+        <a href="{% url 'login' %}" class="text-primary text-decoration-underline">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Page background */
+.register-page {
+  background: #f3f4f6;
+}
+
+/* Card styles */
+.register-card {
+  background: #fff;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.register-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Form title */
+.register-title {
+  color: #1e293b;
+}
+
+/* Input fields */
+.register-form input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background: #f9fafb;
+  transition: all 0.3s ease;
+}
+.register-form input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 8px rgba(79,70,229,0.1);
+  background: #fff;
+}
+
+/* Register button */
+.btn-register {
+  background: #4f46e5;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+.btn-register:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+/* Links */
+.text-decoration-underline:hover {
+  text-decoration: none;
+  color: #4338ca;
+  transition: color 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .register-card { padding: 2rem 1.5rem; }
+}
+</style>
+{% endblock %}

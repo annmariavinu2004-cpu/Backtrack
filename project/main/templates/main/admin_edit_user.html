@@ -1,0 +1,553 @@
+{% extends "main/base.html" %}
+{% block title %}Edit User — Admin{% endblock %}
+
+{% block content %}
+<div class="admin-edit-modern">
+  <div class="page-header mb-5">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1 class="display-6 fw-bold mb-2">Edit User</h1>
+        <p class="text-muted mb-0">Update user information and permissions</p>
+      </div>
+      <a href="{% url 'admin_users' %}" class="btn-modern btn-secondary">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" class="me-2">
+          <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+        </svg>
+        Back to Users
+      </a>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="edit-card">
+        <form method="post" id="editUserForm">
+          {% csrf_token %}
+          
+          <div class="form-section">
+            <h5 class="section-title">Basic Information</h5>
+            
+            <div class="form-group">
+              <label for="username" class="form-label">Username</label>
+              <input type="text" class="form-control modern-input" id="username" name="username" 
+                     value="{{ user_obj.username }}" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email" class="form-control modern-input" id="email" name="email" 
+                     value="{{ user_obj.email }}">
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h5 class="section-title">Change Password (Optional)</h5>
+            
+            <div class="form-group">
+              <label for="new_password" class="form-label">New Password</label>
+              <input type="password" class="form-control modern-input" id="new_password" name="new_password" 
+                     placeholder="Leave blank to keep current password">
+            </div>
+
+            <!-- Password Requirements -->
+            <div class="password-requirements" id="passwordRequirements" style="display: none;">
+              <p class="requirements-title">Password must contain:</p>
+              <ul class="requirements-list">
+                <li id="req-length">
+                  <span class="req-icon">✗</span>
+                  <span class="req-text">At least 8 characters</span>
+                </li>
+                <li id="req-uppercase">
+                  <span class="req-icon">✗</span>
+                  <span class="req-text">One uppercase letter (A-Z)</span>
+                </li>
+                <li id="req-lowercase">
+                  <span class="req-icon">✗</span>
+                  <span class="req-text">One lowercase letter (a-z)</span>
+                </li>
+                <li id="req-number">
+                  <span class="req-icon">✗</span>
+                  <span class="req-text">One number (0-9)</span>
+                </li>
+                <li id="req-special">
+                  <span class="req-icon">✗</span>
+                  <span class="req-text">One special character (!@#$%^&*)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h5 class="section-title">Permissions</h5>
+            
+            <div class="form-check modern-checkbox">
+              <input type="checkbox" class="form-check-input" id="is_active" name="is_active" 
+                     {% if user_obj.is_active %}checked{% endif %}>
+              <label class="form-check-label" for="is_active">
+                <strong>Active Account</strong>
+                <span class="d-block text-muted small">User can login to the system</span>
+              </label>
+            </div>
+
+            <div class="form-check modern-checkbox">
+              <input type="checkbox" class="form-check-input" id="is_staff" name="is_staff" 
+                     {% if user_obj.is_staff %}checked{% endif %}>
+              <label class="form-check-label" for="is_staff">
+                <strong>Staff Status</strong>
+                <span class="d-block text-muted small">User can access admin panel</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="user-info-box">
+            <div class="info-row">
+              <span class="info-label">User ID:</span>
+              <span class="info-value">#{{ user_obj.id }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Date Joined:</span>
+              <span class="info-value">{{ user_obj.date_joined|date:"F d, Y H:i" }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Last Login:</span>
+              <span class="info-value">{{ user_obj.last_login|date:"F d, Y H:i"|default:"Never" }}</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-action btn-save">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" class="me-2">
+                <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/>
+              </svg>
+              Save Changes
+            </button>
+            <a href="{% url 'admin_users' %}" class="btn-action btn-cancel">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.admin-edit-modern {
+  padding: 2rem 0;
+  animation: fadeIn 0.6s ease;
+}
+
+.page-header {
+  animation: slideDown 0.8s ease;
+}
+
+.btn-modern {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+  color: white;
+}
+
+/* Edit Card */
+.edit-card {
+  background: white;
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  animation: slideUp 0.8s ease;
+}
+
+/* Form Sections */
+.form-section {
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.form-section:nth-child(2) { animation-delay: 0.1s; }
+.form-section:nth-child(3) { animation-delay: 0.2s; }
+.form-section:nth-child(4) { animation-delay: 0.3s; }
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.modern-input {
+  padding: 0.875rem 1.25rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #f7fafc;
+}
+
+.modern-input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+}
+
+.modern-input.invalid {
+  border-color: #f56565;
+  background: #fff5f5;
+}
+
+.modern-input.valid {
+  border-color: #48bb78;
+  background: #f0fff4;
+}
+
+/* Password Requirements */
+.password-requirements {
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  border: 2px solid #e2e8f0;
+  animation: slideDown 0.3s ease;
+}
+
+.requirements-title {
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.requirements-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.requirements-list li {
+  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.req-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #fed7d7;
+  color: #c53030;
+  transition: all 0.3s ease;
+}
+
+.requirements-list li.valid .req-icon {
+  background: #c6f6d5;
+  color: #22543d;
+  transform: scale(1.1);
+}
+
+.requirements-list li.valid .req-text {
+  color: #22543d;
+  text-decoration: line-through;
+}
+
+.req-text {
+  color: #4a5568;
+  font-size: 0.875rem;
+}
+
+/* Fix checkbox alignment */
+.modern-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modern-checkbox .form-check-input {
+  flex-shrink: 0;
+  margin: 0;
+  position: relative;
+  top: 0;
+}
+
+.modern-checkbox .form-check-label {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.modern-checkbox .form-check-label strong {
+  display: block;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.modern-checkbox .form-check-label .text-muted {
+  margin-top: 0.25rem;
+}
+
+
+/* Modern Checkbox */
+.modern-checkbox {
+  padding: 1.25rem;
+  background: #f7fafc;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.modern-checkbox:hover {
+  background: white;
+  border-color: #cbd5e0;
+  transform: translateX(5px);
+}
+
+.modern-checkbox .form-check-input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.25rem;
+  border: 2px solid #cbd5e0;
+  cursor: pointer;
+}
+
+.modern-checkbox .form-check-input:checked {
+  background-color: #667eea;
+  border-color: #667eea;
+}
+
+/* User Info Box */
+.user-info-box {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px;
+  padding: 1.5rem;
+  color: white;
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.8s 0.4s ease both;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.info-value {
+  font-weight: 500;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  animation: fadeInUp 0.8s 0.5s ease both;
+}
+
+.btn-action {
+  flex: 1;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+}
+
+.btn-save:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(72, 187, 120, 0.4);
+}
+
+.btn-cancel {
+  background: #e2e8f0;
+  color: #4a5568;
+}
+
+.btn-cancel:hover {
+  background: #cbd5e0;
+  transform: translateY(-3px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .edit-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const passwordInput = document.getElementById('new_password');
+  const requirementsDiv = document.getElementById('passwordRequirements');
+  
+  // Password validation rules
+  const requirements = {
+    length: { regex: /.{8,}/, element: document.getElementById('req-length') },
+    uppercase: { regex: /[A-Z]/, element: document.getElementById('req-uppercase') },
+    lowercase: { regex: /[a-z]/, element: document.getElementById('req-lowercase') },
+    number: { regex: /[0-9]/, element: document.getElementById('req-number') },
+    special: { regex: /[!@#$%^&*(),.?":{}|<>]/, element: document.getElementById('req-special') }
+  };
+  
+  passwordInput.addEventListener('focus', function() {
+    requirementsDiv.style.display = 'block';
+  });
+  
+  passwordInput.addEventListener('input', function() {
+    const password = this.value;
+    
+    if (password.length === 0) {
+      requirementsDiv.style.display = 'none';
+      this.classList.remove('valid', 'invalid');
+      return;
+    }
+    
+    requirementsDiv.style.display = 'block';
+    let allValid = true;
+    
+    // Check each requirement
+    for (let key in requirements) {
+      const req = requirements[key];
+      const isValid = req.regex.test(password);
+      
+      if (isValid) {
+        req.element.classList.add('valid');
+        req.element.querySelector('.req-icon').textContent = '✓';
+      } else {
+        req.element.classList.remove('valid');
+        req.element.querySelector('.req-icon').textContent = '✗';
+        allValid = false;
+      }
+    }
+    
+    // Update input styling
+    if (allValid) {
+      this.classList.remove('invalid');
+      this.classList.add('valid');
+    } else {
+      this.classList.remove('valid');
+      this.classList.add('invalid');
+    }
+  });
+  
+  // Form validation on submit
+  document.getElementById('editUserForm').addEventListener('submit', function(e) {
+    const password = passwordInput.value;
+    
+    if (password.length > 0) {
+      let allValid = true;
+      for (let key in requirements) {
+        if (!requirements[key].regex.test(password)) {
+          allValid = false;
+          break;
+        }
+      }
+      
+      if (!allValid) {
+        e.preventDefault();
+        alert('Please ensure the password meets all requirements.');
+        passwordInput.focus();
+      }
+    }
+  });
+});
+</script>
+{% endblock %}

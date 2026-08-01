@@ -1,0 +1,310 @@
+{% extends "main/base.html" %}
+{% block title %}Edit Post — Admin{% endblock %}
+
+{% block content %}
+<div class="admin-edit-modern">
+  <div class="page-header mb-5">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1 class="display-6 fw-bold mb-2">Edit Post</h1>
+        <p class="text-muted mb-0">Update lost & found item details</p>
+      </div>
+      <a href="{% url 'admin_posts' %}" class="btn-modern btn-secondary">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" class="me-2">
+          <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+        </svg>
+        Back to Posts
+      </a>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="edit-card">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          
+          <div class="form-section">
+            <h5 class="section-title">Item Details</h5>
+            
+            <div class="form-group">
+              <label for="name" class="form-label">Item Name</label>
+              <input type="text" class="form-control modern-input" id="name" name="name" 
+                     value="{{ item.name }}" required>
+            </div>
+
+            <div class="form-group">
+              <label for="category" class="form-label">Category</label>
+              <input type="text" class="form-control modern-input" id="category" name="category" 
+                     value="{{ item.category }}" required>
+            </div>
+
+            <div class="form-group">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control modern-input" id="description" name="description" 
+                        rows="4">{{ item.description }}</textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h5 class="section-title">Status & Image</h5>
+            
+            <div class="form-group">
+              <label for="status" class="form-label">Status</label>
+              <select class="form-control modern-input" id="status" name="status" required>
+                <option value="lost" {% if item.status == 'lost' %}selected{% endif %}>Lost</option>
+                <option value="found" {% if item.status == 'found' %}selected{% endif %}>Found</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="image" class="form-label">Item Image</label>
+              
+              {% if item.image %}
+              <div class="current-image-preview">
+                <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                <p class="text-muted mt-2 small">Current image</p>
+              </div>
+              {% endif %}
+              
+              <input type="file" class="form-control modern-input" id="image" name="image" accept="image/*">
+              <small class="text-muted">Leave empty to keep current image</small>
+            </div>
+          </div>
+
+          <div class="post-info-box">
+            <div class="info-row">
+              <span class="info-label">Post ID:</span>
+              <span class="info-value">#{{ item.id }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Owner:</span>
+              <span class="info-value">{{ item.owner.username }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Date Reported:</span>
+              <span class="info-value">{{ item.date_reported|date:"F d, Y H:i" }}</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-action btn-save">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" class="me-2">
+                <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/>
+              </svg>
+              Save Changes
+            </button>
+            <a href="{% url 'admin_posts' %}" class="btn-action btn-cancel">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.admin-edit-modern {
+  padding: 2rem 0;
+  animation: fadeIn 0.6s ease;
+}
+
+.page-header {
+  animation: slideDown 0.8s ease;
+}
+
+.btn-modern {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+  color: white;
+}
+
+.edit-card {
+  background: white;
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  animation: slideUp 0.8s ease;
+}
+
+.form-section {
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.form-section:nth-child(2) { animation-delay: 0.1s; }
+.form-section:nth-child(3) { animation-delay: 0.2s; }
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.modern-input {
+  padding: 0.875rem 1.25rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #f7fafc;
+}
+
+.modern-input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+}
+
+textarea.modern-input {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.current-image-preview {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.current-image-preview img {
+  max-width: 300px;
+  max-height: 300px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  object-fit: cover;
+}
+
+.post-info-box {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px;
+  padding: 1.5rem;
+  color: white;
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.8s 0.3s ease both;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.info-value {
+  font-weight: 500;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  animation: fadeInUp 0.8s 0.4s ease both;
+}
+
+.btn-action {
+  flex: 1;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+}
+
+.btn-save:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(72, 187, 120, 0.4);
+}
+
+.btn-cancel {
+  background: #e2e8f0;
+  color: #4a5568;
+}
+
+.btn-cancel:hover {
+  background: #cbd5e0;
+  transform: translateY(-3px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .edit-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+}
+</style>
+{% endblock %}

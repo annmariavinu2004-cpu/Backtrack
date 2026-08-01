@@ -1,0 +1,135 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Report Item — Backtrack{% endblock %}
+
+{% block content %}
+<style>
+/* ✅ Form container (kept as-is) */
+.add-item-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ✅ Header */
+.add-item-container h2 {
+    text-align: center;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+.add-item-container h2::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(to right, #2563eb, #1d4ed8);
+    margin: 10px auto 0;
+    border-radius: 3px;
+}
+
+/* ✅ Scoped form styling */
+.add-item-container form label {
+    font-weight: 500;
+    color: #334155;
+    margin-top: 10px;
+}
+.add-item-container form input,
+.add-item-container form select,
+.add-item-container form textarea {
+    width: 100%;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.add-item-container form input:focus,
+.add-item-container form select:focus,
+.add-item-container form textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+
+/* ✅ Scoped button styling */
+.add-item-container button {
+    margin-top: 1.5rem;
+    width: 100%;
+    background: linear-gradient(to right, #2563eb, #1d4ed8);
+    border: none;
+    color: white;
+    padding: 12px 0;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+.add-item-container button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+/* ✅ Alerts */
+.alert {
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* ✅ Required field asterisk */
+.required-star {
+    color: #dc3545;
+    margin-left: 2px;
+}
+
+/* ✅ Field errors */
+.field-error {
+    font-size: 0.85rem;
+    color: #dc3545;
+    margin-top: 4px;
+}
+</style>
+
+<!-- ✅ Wrapper now uses Bootstrap spacing, not fixed padding -->
+<div class="container my-5">
+  <div class="add-item-container">
+      <h2>Report Item</h2>
+
+      <!-- Display messages -->
+      {% if messages %}
+          {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+          {% endfor %}
+      {% endif %}
+
+      <!-- Form -->
+      <form method="POST" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+              <div class="mb-3">
+                  {{ field.label_tag }}
+                  {% if field.field.required %}
+                      <span class="required-star">*</span>
+                  {% endif %}
+                  {{ field }}
+                  {% if field.errors %}
+                      <div class="field-error">
+                          {{ field.errors|striptags }}
+                      </div>
+                  {% endif %}
+              </div>
+          {% endfor %}
+          <button type="submit">Submit</button>
+      </form>
+  </div>
+</div>
+{% endblock %}

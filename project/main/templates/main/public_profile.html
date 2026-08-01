@@ -1,0 +1,58 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}{{ user_profile.username }} — Backtrack{% endblock %}
+
+{% block content %}
+<style>
+  .profile-container {
+    max-width: 700px;
+    margin: 60px auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .profile-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .profile-header h2 {
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .profile-header img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #2563eb;
+    margin-bottom: 15px;
+  }
+
+  .profile-info p {
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div class="profile-container">
+  <div class="profile-header">
+    {% if user_profile.profile.profile_pic %}
+      <img src="{{ user_profile.profile.profile_pic.url }}" alt="{{ user_profile.username }}'s Profile Picture">
+    {% else %}
+      <img src="/media/default_profile.png" alt="Default Profile Picture">
+    {% endif %}
+    <h2>{{ user_profile.username }}</h2>
+    <p class="text-muted">{{ user_profile.email }}</p>
+  </div>
+
+  <div class="profile-info">
+    <p><strong>Bio:</strong> {{ user_profile.profile.bio|default:"No bio available" }}</p>
+    <p><strong>Joined:</strong> {{ user_profile.date_joined|date:"F j, Y" }}</p>
+  </div>
+</div>
+{% endblock %}

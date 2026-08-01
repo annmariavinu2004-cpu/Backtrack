@@ -1,0 +1,38 @@
+{% for post in posts %}
+  <div class="card mb-3 p-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">{{ post.title }}</h5>
+
+      <!-- Status Badge -->
+      {% if post.status == "lost" %}
+        <span class="badge bg-danger text-light">Lost</span>
+      {% elif post.status == "found" %}
+        <span class="badge bg-success text-light">Found</span>
+      {% endif %}
+    </div>
+
+    <p class="mt-2">{{ post.description }}</p>
+
+    {% if user.is_authenticated %}
+      {% if user == post.user %}
+        <!-- Poster sees View Messages -->
+        <a href="{% url 'inbox' %}" class="btn btn-outline-success">
+          View Messages
+        </a>
+      {% else %}
+        <!-- Other users see View Details and Contact Poster -->
+        <a href="{% url 'item_detail' post.id %}" class="btn btn-outline-primary">
+          View Details
+        </a>
+        <a href="{% url 'contact_user' post.id %}" class="btn btn-outline-secondary">
+          Contact Poster
+        </a>
+      {% endif %}
+    {% else %}
+      <!-- Guests must log in -->
+      <a href="{% url 'login' %}" class="btn btn-outline-secondary">
+        Login to Contact Poster
+      </a>
+    {% endif %}
+  </div>
+{% endfor %}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Access Granted</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e0f0ff, #ffffff);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Floating gradient circles */
+    .bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.6;
+      animation: float 8s infinite ease-in-out;
+      z-index: 0;
+    }
+
+    .bg-circle.one {
+      width: 300px;
+      height: 300px;
+      background: #007bff;
+      top: -100px;
+      left: -100px;
+      animation-delay: 0s;
+    }
+
+    .bg-circle.two {
+      width: 400px;
+      height: 400px;
+      background: #4facfe;
+      bottom: -150px;
+      right: -120px;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+
+    /* Main container */
+    .access-box {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      padding: 3rem 4rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: popFade 1s ease-out forwards;
+      transform: scale(0.8);
+      opacity: 0;
+    }
+
+    @keyframes popFade {
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Animated shield */
+    .shield {
+      width: 110px;
+      height: 130px;
+      margin: 0 auto 25px;
+      position: relative;
+      animation: fadeIn 1.2s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .shield svg {
+      width: 100%;
+      height: 100%;
+      stroke: #007bff;
+      stroke-width: 3;
+      fill: none;
+      stroke-linejoin: round;
+      stroke-dasharray: 500;
+      stroke-dashoffset: 500;
+      animation: drawShield 1.5s ease-in-out forwards;
+    }
+
+    @keyframes drawShield {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .check {
+      stroke: #28a745;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawCheck 1s 1s ease-in-out forwards;
+    }
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Text */
+    .title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #007bff;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      animation: fadeInText 1.5s ease-out forwards;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeInUp 1.5s 0.6s forwards;
+    }
+
+    @keyframes fadeInText {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e6f0ff;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .progress {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #007bff, #00b4d8);
+      border-radius: 5px;
+      animation: loadProgress 2.8s ease-in-out forwards;
+      box-shadow: 0 0 15px #007bff;
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(0, 123, 255, 0.5);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+  </style>
+</head>
+<body style="visibility:hidden" onload="document.body.style.visibility='visible'">
+
+  <!-- Background Circles -->
+  <div class="bg-circle one"></div>
+  <div class="bg-circle two"></div>
+
+  <!-- Floating Particles -->
+  <div id="particles"></div>
+
+  <!-- Main Access Box -->
+  <div class="access-box">
+    <div class="shield">
+      <svg viewBox="0 0 100 120">
+        <path d="M50 5 L90 25 L90 60 Q90 95 50 115 Q10 95 10 60 L10 25 Z"/>
+        <polyline class="check" points="30 60, 45 75, 70 45"/>
+      </svg>
+    </div>
+
+    <h1 class="title">Access Granted</h1>
+    <p class="subtitle">Welcome back, {{ username }}</p>
+
+    <div class="progress-bar">
+      <div class="progress"></div>
+    </div>
+  </div>
+
+  <script>
+    // Particle generator
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      p.style.animationDelay = (Math.random() * 3) + 's';
+      particlesContainer.appendChild(p);
+    }
+
+    // Redirect to admin dashboard
+    setTimeout(() => {
+      window.location.href = "{% url 'admin_dashboard' %}";
+    }, 3200);
+  </script>
+
+</body>
+</html>

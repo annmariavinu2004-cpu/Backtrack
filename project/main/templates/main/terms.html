@@ -1,0 +1,15 @@
+{% extends "main/base.html" %}
+
+{% block title %}Terms & Conditions — Backtrack{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Terms & Conditions</h2>
+<p>Welcome to Backtrack, the university lost & found platform. By using our website, you agree to the following rules:</p>
+<ul>
+  <li>All reported items must belong to you or be legitimately found on campus.</li>
+  <li>Respect privacy of other users. Do not post personal data without permission.</li>
+  <li>Backtrack is not responsible for lost items. This platform only facilitates reporting and contact.</li>
+  <li>Abuse or spam will result in account suspension.</li>
+</ul>
+<p>For questions regarding these terms, please <a href="{% url 'contact' %}">contact us</a>.</p>
+{% endblock %}

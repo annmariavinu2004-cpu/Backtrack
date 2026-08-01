@@ -1,0 +1,60 @@
+{% extends "main/base.html" %}
+{% block title %}Confirm Delete — Admin{% endblock %}
+
+{% block content %}
+<div class="confirm-delete">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+          <h4 class="mb-0">⚠️ Confirm Deletion</h4>
+        </div>
+        <div class="card-body">
+          <p class="lead">Are you sure you want to delete this {{ object_type }}?</p>
+          
+          {% if object_type == 'user' %}
+            <div class="alert alert-warning" data-autodismiss="false">
+              <strong>User Details:</strong><br>
+              Username: <strong>{{ object.username }}</strong><br>
+              Email: {{ object.email|default:"N/A" }}<br>
+              Joined: {{ object.date_joined|date:"F d, Y" }}
+            </div>
+            <p class="text-danger">
+              <strong>Warning:</strong> This will permanently delete the user and all their posts and messages.
+            </p>
+          {% elif object_type == 'post' %}
+            <div class="alert alert-warning"data-autodismiss="false">
+              <strong>Post Details:</strong><br>
+              Item: <strong>{{ object.name }}</strong><br>
+              Category: {{ object.category }}<br>
+              Owner: {{ object.owner.username }}<br>
+              Date: {{ object.date_reported|date:"F d, Y" }}
+            </div>
+            <p class="text-danger">
+              <strong>Warning:</strong> This will permanently delete the post and all related messages.
+            </p>
+          {% endif %}
+
+          <form method="post" class="mt-4">
+            {% csrf_token %}
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-danger btn-lg">
+                Yes, Delete {{ object_type|title }}
+              </button>
+              <a href="{% url cancel_url %}" class="btn btn-secondary btn-lg">
+                Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.confirm-delete {
+  padding-top: 3rem;
+}
+</style>
+{% endblock %}

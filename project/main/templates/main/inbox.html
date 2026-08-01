@@ -1,0 +1,105 @@
+{% extends "main/base.html" %}
+{% block title %}Inbox — Backtrack{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4">Inbox</h2>
+
+  <!-- Received Messages -->
+  <h4 class="mb-3 text-success">Messages You Received</h4>
+  {% if received_messages %}
+    {% for msg in received_messages %}
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Regarding: {{ msg.item.name }}</h5>
+          <p><strong>From:</strong> {{ msg.sender.username }}</p>
+          <p>{{ msg.content }}</p>
+          <p class="text-muted small">Sent on {{ msg.timestamp|date:"F j, Y, g:i a" }}</p>
+
+          <hr>
+          <div class="replies mb-3">
+            {% for reply in msg.replies.all %}
+              <div class="border rounded p-2 mb-2 {% if reply.sender == user %}bg-light{% endif %}">
+                <strong>{{ reply.sender.username }}:</strong>
+                <p class="mb-1">{{ reply.content }}</p>
+                <small class="text-muted">{{ reply.timestamp|date:"F j, Y, g:i a" }}</small>
+              </div>
+            {% empty %}
+              <p class="text-muted">No replies yet.</p>
+            {% endfor %}
+          </div>
+
+          <!-- Reply Form -->
+          <form method="post" action="{% url 'reply_message' msg.id %}">
+            {% csrf_token %}
+            <div class="input-group">
+              <input type="text" name="content" class="form-control" placeholder="Type your reply..." required>
+              <button class="btn btn-primary" type="submit">Reply</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-muted">No received messages yet.</p>
+  {% endif %}
+
+  <hr class="my-5">
+
+  <!-- Sent Messages -->
+  <h4 class="mb-3 text-primary">Messages You Sent</h4>
+  {% if sent_messages %}
+    {% for msg in sent_messages %}
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Regarding: {{ msg.item.name }}</h5>
+          <p><strong>To:</strong> {{ msg.recipient.username }}</p>
+          <p>{{ msg.content }}</p>
+          <p class="text-muted small">Sent on {{ msg.timestamp|date:"F j, Y, g:i a" }}</p>
+
+          <hr>
+          <div class="replies mb-3">
+            {% for reply in msg.replies.all %}
+              <div class="border rounded p-2 mb-2 {% if reply.sender == user %}bg-light{% endif %}">
+                <strong>{{ reply.sender.username }}:</strong>
+                <p class="mb-1">{{ reply.content }}</p>
+                <small class="text-muted">{{ reply.timestamp|date:"F j, Y, g:i a" }}</small>
+              </div>
+            {% empty %}
+              <p class="text-muted">No replies yet.</p>
+            {% endfor %}
+          </div>
+
+          <!-- Reply Form -->
+          <form method="post" action="{% url 'reply_message' msg.id %}">
+            {% csrf_token %}
+            <div class="input-group">
+              <input type="text" name="content" class="form-control" placeholder="Type your reply..." required>
+              <button class="btn btn-primary" type="submit">Reply</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-muted">No sent messages yet.</p>
+  {% endif %}
+</div>
+
+<style>
+.card {
+  border-radius: 10px;
+}
+.card-title {
+  color: #0f172a;
+  font-weight: 600;
+}
+.replies {
+  max-height: 200px;
+  overflow-y: auto;
+}
+.replies .border {
+  border-color: #e2e8f0 !important;
+}
+</style>
+{% endblock %}

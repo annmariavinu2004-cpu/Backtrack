@@ -1,0 +1,171 @@
+{% extends "main/base.html" %}
+{% block title %}Contact — Backtrack{% endblock %}
+
+{% block content %}
+<style>
+.contact-section {
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #f9fbff 0%, #eef2ff 100%);
+  padding: 60px 20px;
+}
+
+.contact-card {
+  background: #ffffff;
+  max-width: 700px;
+  width: 100%;
+  border-radius: 20px;
+  padding: 60px 55px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+}
+
+.contact-card h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.contact-card h1::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: linear-gradient(to right, #2563eb, #1d4ed8);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+.contact-card p {
+  color: #475569;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+
+.contact-info {
+  margin-top: 2rem;
+  font-size: 1.05rem;
+}
+
+.contact-info strong {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.contact-info a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+
+.social-links {
+  margin-top: 30px;
+}
+
+.social-links a {
+  display: inline-block;
+  margin: 0 10px;
+  color: #1d4ed8;
+  font-size: 1.4rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #2563eb;
+  transform: translateY(-2px);
+}
+
+.contact-footer {
+  margin-top: 30px;
+  font-size: 0.95rem;
+  color: #64748b;
+}
+
+/* Fade-in effect */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.contact-card {
+  animation: fadeInUp 0.8s ease;
+}
+</style>
+
+<div class="contact-section">
+  <div class="contact-card">
+    <h1>Contact Us</h1>
+    <p>
+      We’d love to hear from you! Whether you’ve lost something, found an item, or want to share feedback,
+      your thoughts help us make Backtrack better for everyone.
+    </p>
+
+    <div class="contact-info">
+      <p>Reach our support team at:</p>
+      <p><a href="mailto:support@backtrack.edu"><strong>support@backtrack.edu</strong></a></p>
+      <p>We aim to respond within 24 hours on weekdays.</p>
+    </div>
+
+ <div class="social-links mt-4">
+  <p>Connect with us on social media:</p>
+  <p>
+    <a href="https://www.facebook.com/backtrackapp" target="_blank">🌐 Facebook</a> |
+    <a href="https://www.instagram.com/backtrackapp" target="_blank">📸 Instagram</a> |
+    <a href="https://www.twitter.com/backtrackapp" target="_blank">🐦 Twitter</a>
+  </p>
+</div>
+
+<style>
+.social-links p {
+  margin: 0.3rem 0;
+  color: #475569;
+  font-size: 1rem;
+}
+.social-links a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 6px;
+  transition: color 0.3s ease;
+}
+.social-links a:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+</style>
+
+
+
+    <div class="contact-footer">
+      <p>📍 Backtrack HQ, Saintgits College of Engineering, Kottayam</p>
+      <p>Have a question? Visit our <a href="#">Help & FAQ</a> page.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FontAwesome for social icons -->
+<script src="https://kit.fontawesome.com/a2d5b6bc55.js" crossorigin="anonymous"></script>
+
+{% endblock %}
